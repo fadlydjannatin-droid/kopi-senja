@@ -7,7 +7,7 @@ body {
 }
 
 body.dark {
-  bakckground-color: #1a1512; /* atur warna latar belakang saat mode gelap */
+  background-color: #1a1512; /* atur warna latar belakang saat mode gelap */
 }
 
 .navbar {
@@ -539,5 +539,21 @@ body.dark .filter-btn {
 
   .cart a:first-child {
     margin-right: 6px; /* atur jarak kanan elemen cart a pertama */
+  }
+}
+
+.menu-grid .menu-item:last-child:nth-child(odd) {
+  grid-column: 1 / -1; /* atur kolom grid menu-item terakhir jika jumlah item ganjil */
+  justify-self: center; /* atur posisi horizontal menu-item terakhir jika jumlah item ganjil */
+  width: calc(
+    50% - 1rem
+  ); /* atur lebar menu-item terakhir jika jumlah item ganjil */
+  box-sizing: border-box; /* atur box model menu-item terakhir jika jumlah item ganjil */
+}
+@media (max-width: 768px) {
+  .menu-grid .menu-item:last-child:nth-child(odd) {
+    grid-column: auto; /* atur kolom grid menu-item terakhir jika jumlah item ganjil */
+    justify-self: stretch; /* atur posisi horizontal menu-item terakhir jika jumlah item ganjil */
+    width: auto; /* atur lebar menu-item terakhir jika jumlah item ganjil */
   }
 }

@@ -26,15 +26,24 @@
           <a href="#contact">Contact</a>
         </div>
         <div class="cart">
-          <button class="theme-toggle" onclick="toggleDarkMode()">
+          <button
+            class="theme-toggle"
+            onclick="toggleDarkMode()"
+            aria-label="Toggle dark mode"
+          >
             <i class="fas fa-moon" id="themeIcon"></i>
           </button>
-          <button class="hamburger" onclick="toggleMenu()">
+          <button
+            class="hamburger"
+            onclick="toggleMenu()"
+            aria-label="Open menu"
+          >
             <i class="fas fa-bars"></i>
           </button>
           <a
             href="#"
             id="cartToggle"
+            aria-label="Open cart"
             onclick="
               toggleCart();
               return false;
@@ -43,7 +52,7 @@
             <i class="fas fa-shopping-cart"></i>
             <span class="cart-count" id="cartCount">0</span>
           </a>
-          <a href="#"><i class="fas fa-user"></i></a>
+          <a href="#" aria-label="Account"><i class="fas fa-user"></i></a>
         </div>
       </div>
     </nav>
@@ -100,13 +109,23 @@
         <div class="footer-info">
           <h3>Kopi Senja</h3>
           <p>123 Coffee Street, Brew City</p>
-          <p>Email: info@kopisenja.com</p>
-          <p>Phone: (123) 456-7890</p>
+          <p>Email: fadlydjannatin@gmail.com</p>
+          <p>Phone: 085242186970</p>
         </div>
         <div class="social-icons">
-          <a href="#"><i class="fab fa-facebook-f"></i></a>
-          <a href="#"><i class="fab fa-whatsapp"></i></a>
-          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook"
+            ><i class="fab fa-facebook-f"></i
+          ></a>
+          <a
+            href="https://wa.me/6285242186970"
+            target="_blank"
+            rel="noopener"
+            aria-label="WhatsApp"
+            ><i class="fab fa-whatsapp"></i
+          ></a>
+          <a href="#" aria-label="Instagram"
+            ><i class="fab fa-instagram"></i
+          ></a>
         </div>
       </div>
       <p class="footer-copy">&copy; 2026 Kopi Senja. All rights reserved.</p>
@@ -115,13 +134,22 @@
     <div class="cart-panel" id="cartPanel">
       <h3>Your Cart</h3>
       <div id="cartItems"></div>
-      <p class="cart-total">Total: $<span id="cartTotal">0.00</span></p>
+      <p class="cart-total">Total: <span id="cartTotal">Rp 0</span></p>
       <button class="checkout-btn" onclick="checkoutWhatsApp()">
         <i class="fab fa-whatsapp"></i> Checkout via WhatsApp
       </button>
       <button class="close-btn" onclick="toggleCart()">Close Cart</button>
     </div>
     <script>
+      // Format angka jadi rupiah, contoh: 35000 -> "Rp 35.000"
+      function formatRupiah(angka) {
+        return new Intl.NumberFormat("id-ID", {
+          style: "currency",
+          currency: "IDR",
+          maximumFractionDigits: 0,
+        }).format(angka);
+      }
+
       function toggleCart() {
         document.getElementById("cartPanel").classList.toggle("open");
         renderCart();
@@ -149,13 +177,13 @@
               <span>${c.qty}</span>
               <button onclick="changeQty(${c.id}, 1)">+</button>
             </div>
-            <span>$${subtotal.toFixed(2)}</span>
+            <span>${formatRupiah(subtotal)}</span>
             <button class="remove-btn" onclick="removeItem(${c.id})"><i class="fas fa-trash"></i>
               </button>
           </div>
         `;
         });
-        document.getElementById("cartTotal").innerText = total.toFixed(2);
+        document.getElementById("cartTotal").innerText = formatRupiah(total);
       }
 
       function toggleMenu() {
@@ -205,12 +233,14 @@
       }
       updateThemeIcon();
 
+      // Harga dalam rupiah (angka bulat, tanpa desimal).
+      // Harga di bawah ini hanya contoh, ganti sesuai harga asli.
       const products = [
         {
           id: 1,
           name: "Coffee Latte",
           desc: "A smooth blend of espresso and steamed milk.",
-          price: 3.5,
+          price: 35000,
           image: "kopi1.jpg",
           category: "hot",
         },
@@ -218,7 +248,7 @@
           id: 2,
           name: "Cappuccino",
           desc: "A rich and creamy coffee topped with frothy milk.",
-          price: 3.75,
+          price: 37500,
           image: "kopi2.jpg",
           category: "hot",
         },
@@ -226,7 +256,7 @@
           id: 3,
           name: "Coffee Mocha",
           desc: "A delightful mix of chocolate and coffee flavors.",
-          price: 4.0,
+          price: 40000,
           image: "kopi3.jpg",
           category: "cold",
         },
@@ -234,9 +264,9 @@
           id: 4,
           name: "Americano",
           desc: "A classic coffee made with espresso and hot water.",
-          price: 2.5,
+          price: 25000,
           image: "kopi4.jpg",
-          category: "cold",
+          category: "hot", // sebelumnya "cold", padahal deskripsinya pakai hot water
         },
       ];
 
@@ -253,7 +283,7 @@
               <img src="${product.image}" alt="${product.name}" />
               <h3>${product.name}</h3>
               <p>${product.desc}</p>
-              <span class="price">$${product.price.toFixed(2)}</span>
+              <span class="price">${formatRupiah(product.price)}</span>
               <button class="add-btn" onclick="addToCart(${product.id})">Add to Cart</button>
             </div>
           `;
@@ -314,10 +344,10 @@
           });
           const subtotal = product.price * c.qty;
           total += subtotal;
-          return `- ${product.name} x ${c.qty} = $${subtotal.toFixed(2)}`;
+          return `- ${product.name} x ${c.qty} = ${formatRupiah(subtotal)}`;
         });
 
-        const message = `Hello, I would like to order:\n${lines.join("\n")}\n\nTotal: $${total.toFixed(2)}`;
+        const message = `Hello, I would like to order:\n${lines.join("\n")}\n\nTotal: ${formatRupiah(total)}`;
 
         const phoneNumber = "6285242186970"; // Ganti dengan nomor WhatsApp Anda
         const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
