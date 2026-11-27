@@ -125,6 +125,38 @@ const products = [
     image: "kopi4.jpg",
     category: "hot", // sebelumnya "cold", padahal deskripsinya pakai hot water
   },
+  {
+    id: 5,
+    name: "Iced Coffee Milk",
+    desc: "A refreshing cold coffee served over ice.",
+    price: 30000,
+    image: "kopi5.jpg",
+    category: "cold",
+  },
+  {
+    id: 6,
+    name: "Cold Brew Coffee",
+    desc: "Coffee steeped in cold water for 12 hours, smooth and low in acidity.",
+    price: 35000,
+    image: "kopi6.jpg",
+    category: "cold",
+  },
+  {
+    id: 7,
+    name: "Croissant",
+    desc: "A buttery, flaky pastry perfect for breakfast or a snack.",
+    price: 20000,
+    image: "snack1.jpg",
+    category: "snack",
+  },
+  {
+    id: 8,
+    name: "Breakfast Toast",
+    desc: "A delicious toast topped with fresh ingredients for a hearty breakfast.",
+    price: 25000,
+    image: "snack2.jpg",
+    category: "snack",
+  },
 ];
 
 function renderMenu(category = "all") {
