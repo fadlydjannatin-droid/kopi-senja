@@ -187,7 +187,14 @@ function filterMenu(category, btn) {
   renderMenu(category);
 }
 
-let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let cart = (JSON.parse(localStorage.getItem("cart")) || []).filter(
+  function (c) {
+    return products.some(function (p) {
+      return p.id === c.id;
+    });
+  },
+); // ambil keranjang dari localStorage, tapi hanya item yang masih ada di products
+
 function addToCart(id) {
   let item = cart.find(function (c) {
     return c.id === id;
