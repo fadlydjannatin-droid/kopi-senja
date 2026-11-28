@@ -159,13 +159,30 @@ const products = [
   },
 ];
 
-function renderMenu(category = "all") {
+let activeCategory = "all"; // kategori aktif saat ini
+function renderMenu() {
   const grid = document.getElementById("menuGrid");
   grid.innerHTML = "";
 
+  const keyword = document.getElementById("searchInput").value.toLowerCase();
+
   const list = products.filter(function (p) {
-    return category === "all" || p.category === category;
+    const cocokKategori =
+      activeCategory === "all" || p.category === activeCategory;
+    const cocokNama = p.name.toLowerCase().includes(keyword);
+    return cocokKategori && cocokNama;
   });
+
+  if (list.length === 0) {
+    grid.innerHTML = `
+      <div class="no-results">
+        <i class="fas fa-mug-hot"></i>
+        <p>No products found.</p>
+        <small>Try searching for something else.</small>
+      </div>
+    `;
+    return;
+  }
   list.forEach(function (product) {
     grid.innerHTML += `
             <div class="menu-item">
@@ -184,7 +201,12 @@ function filterMenu(category, btn) {
     b.classList.remove("active");
   });
   btn.classList.add("active");
-  renderMenu(category);
+  activeCategory = category;
+  renderMenu();
+}
+
+function searchMenu() {
+  renderMenu();
 }
 
 let cart = (JSON.parse(localStorage.getItem("cart")) || []).filter(

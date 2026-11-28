@@ -557,3 +557,53 @@ body.dark .filter-btn {
     width: auto; /* atur lebar menu-item terakhir jika jumlah item ganjil */
   }
 }
+
+.search-box {
+  position: relative; /* atur posisi elemen search-box */
+  max-width: 400px; /* atur lebar maksimum elemen search-box */
+  margin: 0 auto 1.5rem; /* atur margin elemen search-box */
+}
+
+.search-box i {
+  position: absolute; /* atur posisi ikon search */
+  top: 50%; /* atur posisi vertikal ikon search */
+  left: 1rem; /* atur posisi horizontal ikon search */
+  transform: translateY(-50%); /* atur posisi vertikal ikon search */
+  color: #c87d55; /* atur warna ikon search */
+  pointer-events: none; /* nonaktifkan interaksi pointer pada ikon search */
+}
+
+#searchInput {
+  display: block; /* atur elemen searchInput menjadi block */
+  width: 100%; /* atur lebar elemen searchInput */
+
+  padding: 0.7rem 1.2rem 0.7rem 2.6rem; /* atur padding elemen searchInput */
+  border: 1px solid #c87d55; /* atur border elemen searchInput */
+  border-radius: 20px; /* atur radius border elemen searchInput */
+  font-size: 1rem; /* atur ukuran teks elemen searchInput */
+
+  box-sizing: border-box; /* atur box model elemen searchInput */
+  background: white; /* atur warna latar belakang elemen searchInput */
+  color: #2c221e; /* atur warna teks elemen searchInput */
+}
+
+#searchInput:focus {
+  outline: 2px solid #c87d55; /* atur outline elemen searchInput saat fokus */
+  outline-offset: 2px; /* atur jarak outline elemen searchInput saat fokus */
+}
+
+body.dark #searchInput {
+  background: #2c221e; /* atur warna latar belakang elemen searchInput saat mode gelap */
+  color: #fdfbf7; /* atur warna teks elemen searchInput saat mode gelap */
+}
+
+.no-results {
+  grid-column: 1 / -1; /* atur kolom grid no-results */
+  text-align: center; /* atur posisi teks no-results */
+  color: #2c221e; /* atur warna teks no-results */
+  margin: 2rem 0; /* atur margin atas dan bawah no-results */
+}
+
+body.dark .no-results {
+  color: #fdfbf7; /* atur warna teks no-results saat mode gelap */
+}

@@ -90,12 +90,7 @@
     <!-- Menu Section -->
     <section class="menu" id="menu">
       <h2>Our Menu</h2>
-      <input
-        type="text"
-        id="searchInput"
-        placeholder="Search for a product..."
-        oninput="searchMenu()"
-      />
+
       <div class="filter-bar">
         <button class="filter-btn active" onclick="filterMenu('all', this)">
           All
@@ -110,6 +105,19 @@
           Snack
         </button>
       </div>
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search Menu"
+          aria-label="Search Menu"
+          oninput="searchMenu()"
+          autocomplete="off"
+          oninput="searchMenu()"
+        />
+      </div>
+
       <div class="menu-grid" id="menuGrid"></div>
     </section>
 
