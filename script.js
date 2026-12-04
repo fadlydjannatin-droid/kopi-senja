@@ -24,18 +24,20 @@ function renderCart() {
     const product = products.find(function (p) {
       return p.id === c.id;
     });
-    const subtotal = product.price * c.qty;
+    const subtotal = getPrice(product, c.size) * c.qty;
     total = total + subtotal;
+    const sizeLabel =
+      product.category === "snack" ? "" : ` (${SIZES[c.size].label})`;
     box.innerHTML += `
           <div class="cart-row">
-            <span>${product.name}</span>
+            <span>${product.name}${sizeLabel}</span>
             <div class="qty-controls">
-              <button onclick="changeQty(${c.id}, -1)">-</button>
+              <button onclick="changeQty(${c.id}, '${c.size}', -1)">-</button>
               <span>${c.qty}</span>
-              <button onclick="changeQty(${c.id}, 1)">+</button>
+              <button onclick="changeQty(${c.id}, '${c.size}', 1)">+</button>
             </div>
             <span>${formatRupiah(subtotal)}</span>
-            <button class="remove-btn" onclick="removeItem(${c.id})"><i class="fas fa-trash"></i>
+            <button class="remove-btn" onclick="removeItem(${c.id}, '${c.size}')"><i class="fas fa-trash"></i>
               </button>
           </div>
         `;
@@ -92,6 +94,22 @@ updateThemeIcon();
 
 // Harga dalam rupiah (angka bulat, tanpa desimal).
 // Harga di bawah ini hanya contoh, ganti sesuai harga asli.
+const SIZES = {
+  regular: {
+    label: "Regular",
+    extra: 0,
+  },
+  large: {
+    label: "Large",
+    extra: 5000,
+  },
+};
+
+// Harga satu produk untuk ukuran tertentu.
+function getPrice(product, size) {
+  return product.price + SIZES[size].extra;
+}
+
 const products = [
   {
     id: 1,
@@ -162,7 +180,7 @@ const products = [
 let activeCategory = "all"; // kategori aktif saat ini
 function renderMenu() {
   const grid = document.getElementById("menuGrid");
-  grid.innerHTML = "";
+  grid.innerHTML = ""; // kosongkan grid sebelum menampilkan menu
 
   const keyword = document.getElementById("searchInput").value.toLowerCase();
 
@@ -183,13 +201,25 @@ function renderMenu() {
     `;
     return;
   }
+
   list.forEach(function (product) {
+    let sizeSelect = "";
+    if (product.category !== "snack") {
+      sizeSelect = `
+      <select id="size-${product.id}">
+      <option value="regular">Regular</option>
+      <option value="large">Large (+${formatRupiah(SIZES.large.extra)})</option>
+      </select>
+    `;
+    }
+
     grid.innerHTML += `
             <div class="menu-item">
               <img src="${product.image}" alt="${product.name}" />
               <h3>${product.name}</h3>
               <p>${product.desc}</p>
               <span class="price">${formatRupiah(product.price)}</span>
+              ${sizeSelect}
               <button class="add-btn" onclick="addToCart(${product.id})">Add to Cart</button>
             </div>
           `;
@@ -209,42 +239,56 @@ function searchMenu() {
   renderMenu();
 }
 
-let cart = (JSON.parse(localStorage.getItem("cart")) || []).filter(
-  function (c) {
+let cart = (JSON.parse(localStorage.getItem("cart")) || [])
+  .filter(function (c) {
     return products.some(function (p) {
       return p.id === c.id;
     });
-  },
-); // ambil keranjang dari localStorage, tapi hanya item yang masih ada di products
+  })
+  .map(function (c) {
+    return {
+      id: c.id,
+      size: SIZES[c.size] ? c.size : "regular", // default ke regular jika size tidak valid
+      qty: c.qty,
+    };
+  });
 
 function addToCart(id) {
+  // 1. Ambil elemen dropdown kartu ini. Untuk snack, elemennya tidak ada.
+  const sizeEl = document.getElementById(`size-${id}`);
+
+  // 2. Pakai nilainya jika ada, atau default ke "regular" jika tidak ada.
+  const size = sizeEl ? sizeEl.value : "regular";
+
+  // 3. Cari produk berdasarkan id.
   let item = cart.find(function (c) {
-    return c.id === id;
+    return c.id === id && c.size === size;
   });
+
   if (item) {
     item.qty = item.qty + 1;
   } else {
-    cart.push({ id: id, qty: 1 }); // tambahkan item ke keranjang
+    cart.push({ id: id, size: size, qty: 1 }); // tambahkan item ke keranjang
   }
   updateCartCount();
 }
 
-function changeQty(id, change) {
+function changeQty(id, size, change) {
   let item = cart.find(function (c) {
-    return c.id === id;
+    return c.id === id && c.size === size;
   });
   item.qty = item.qty + change;
 
   if (item.qty <= 0) {
-    removeItem(id);
+    removeItem(id, size);
     return; // keluar dari fungsi jika item dihapus
   }
   updateCartCount();
 }
 
-function removeItem(id) {
+function removeItem(id, size) {
   cart = cart.filter(function (c) {
-    return c.id !== id;
+    return !(c.id === id && c.size === size);
   });
   updateCartCount();
 }
@@ -260,9 +304,11 @@ function checkoutWhatsApp() {
     const product = products.find(function (p) {
       return p.id === c.id;
     });
-    const subtotal = product.price * c.qty;
+    const subtotal = getPrice(product, c.size) * c.qty;
     total += subtotal;
-    return `- ${product.name} x ${c.qty} = ${formatRupiah(subtotal)}`;
+    const sizeLabel =
+      product.category === "snack" ? "" : ` (${SIZES[c.size].label})`;
+    return `- ${product.name}${sizeLabel} x ${c.qty} = ${formatRupiah(subtotal)}`;
   });
 
   const message = `Hello, I would like to order:\n${lines.join("\n")}\n\nTotal: ${formatRupiah(total)}`;
