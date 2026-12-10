@@ -294,8 +294,28 @@ function removeItem(id, size) {
 }
 
 function checkoutWhatsApp() {
+  const formError = document.getElementById("formError");
+  formError.innerText = "";
+
   if (cart.length === 0) {
-    alert("Your cart is empty!");
+    formError.innerText = "Your cart is empty!";
+    return;
+  }
+
+  const name = document.getElementById("customerName").value.trim();
+  const orderType = document.getElementById("orderType").value;
+  const tableNumber = Number(document.getElementById("tableNumber").value);
+
+  if (name === "") {
+    formError.innerText = "Please enter your name.";
+    return;
+  }
+
+  if (
+    orderType === "dine-in" &&
+    (!Number.isInteger(tableNumber) || tableNumber < 1 || tableNumber > 30)
+  ) {
+    formError.innerText = "Table number must be between 1 and 30.";
     return;
   }
 
@@ -311,7 +331,15 @@ function checkoutWhatsApp() {
     return `- ${product.name}${sizeLabel} x ${c.qty} = ${formatRupiah(subtotal)}`;
   });
 
-  const message = `Hello, I would like to order:\n${lines.join("\n")}\n\nTotal: ${formatRupiah(total)}`;
+  const orderInfo =
+    orderType === "dine-in" ? `Dine In (Table ${tableNumber})` : "Take Away";
+
+  const message =
+    `Hello, I would like to order:\n` +
+    `Name: ${name}\n` +
+    `Type: ${orderInfo}\n\n` +
+    `${lines.join("\n")}\n\n` +
+    `Total: ${formatRupiah(total)}`;
 
   const phoneNumber = "6285242186970"; // Ganti dengan nomor WhatsApp Anda
   const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
@@ -330,3 +358,19 @@ function updateCartCount() {
 
 renderMenu();
 updateCartCount(); // update jumlah item di keranjang saat halaman dimuat
+
+function limitTableNumber(input) {
+  input.value = input.value.replace(/\D/g, "").slice(0, 2);
+}
+function toggleTableField() {
+  const orderType = document.getElementById("orderType").value;
+  const tableField = document.getElementById("tableField");
+
+  if (orderType === "takeaway") {
+    tableField.style.display = "none";
+  } else {
+    tableField.style.display = "";
+  }
+}
+
+toggleTableField();

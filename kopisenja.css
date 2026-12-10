@@ -634,3 +634,36 @@ body.dark .menu-item select {
   background-color: #1a1512; /* atur warna latar belakang elemen select saat mode gelap */
   color: #fdfbf7; /* atur warna teks elemen select saat mode gelap */
 }
+
+.order-form {
+  margin-top: 1rem; /* atur jarak atas form order-form */
+  padding-top: 0.8rem; /* atur padding atas form order-form */
+  border-top: 1px solid rgba(200, 125, 85, 0.4); /* atur border atas form order-form */
+  text-align: left; /* atur posisi teks form order-form */
+}
+
+.order-form label {
+  display: block; /* atur elemen label menjadi block */
+  margin: 0.6rem 0 0.2rem; /* atur jarak bawah elemen label */
+  font-size: 0.9rem; /* atur ketebalan teks elemen label */
+  font-weight: bold; /* atur ketebalan teks elemen label */
+}
+
+.order-form input,
+.order-form select {
+  width: 100%; /* atur lebar elemen input dan select */
+  padding: 0.5rem 0.8rem; /* atur padding elemen input dan select */
+  border: 1px solid #c87d55; /* atur border elemen input dan select */
+  border-radius: 8px; /* atur radius border elemen input dan select */
+  font-size: 0.95rem; /* atur ukuran teks elemen input dan select */
+  box-sizing: border-box; /* atur box model elemen input dan select */
+  background: #fdfbf7; /* atur warna latar belakang elemen input dan select */
+  color: #2c221e; /* atur warna teks elemen input dan select */
+}
+
+.form-error {
+  min-height: 1.2rem; /* atur tinggi minimum elemen form-error */
+  margin: 0.5rem 0 0;
+  color: #b3261e; /* atur warna teks elemen form-error */
+  font-size: 0.85rem; /* atur ukuran teks elemen form-error */
+}
