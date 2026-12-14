@@ -160,10 +160,17 @@
           id="customerName"
           placeholder="Enter your name"
           autocomplete="off"
+          oninput="clearFormError()"
         />
 
         <label for="orderType">Order Type:</label>
-        <select id="orderType" onchange="toggleTableField()">
+        <select
+          id="orderType"
+          onchange="
+            toggleTableField();
+            clearFormError();
+          "
+        >
           <option value="dine-in">Dine In</option>
           <option value="takeaway">Take Away</option>
         </select>
@@ -177,7 +184,10 @@
             maxlength="2"
             placeholder="1-30"
             autocomplete="off"
-            oninput="limitTableNumber(this)"
+            oninput="
+              limitTableNumber(this);
+              clearFormError();
+            "
           />
         </div>
 

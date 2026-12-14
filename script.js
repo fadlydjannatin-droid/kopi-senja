@@ -178,6 +178,8 @@ const products = [
 ];
 
 let activeCategory = "all"; // kategori aktif saat ini
+
+const selectSizes = {};
 function renderMenu() {
   const grid = document.getElementById("menuGrid");
   grid.innerHTML = ""; // kosongkan grid sebelum menampilkan menu
@@ -205,10 +207,11 @@ function renderMenu() {
   list.forEach(function (product) {
     let sizeSelect = "";
     if (product.category !== "snack") {
+      const savedSize = selectSizes[product.id] || "regular"; // ambil ukuran yang tersimpan, default ke regular
       sizeSelect = `
-      <select id="size-${product.id}">
-      <option value="regular">Regular</option>
-      <option value="large">Large (+${formatRupiah(SIZES.large.extra)})</option>
+      <select id="size-${product.id}" onchange="rememberSize(${product.id}, this.value)">
+      <option value="regular" ${savedSize === "regular" ? "selected" : ""}>Regular</option>
+      <option value="large" ${savedSize === "large" ? "selected" : ""}>Large (+${formatRupiah(SIZES.large.extra)})</option>
       </select>
     `;
     }
@@ -374,3 +377,11 @@ function toggleTableField() {
 }
 
 toggleTableField();
+
+function clearFormError() {
+  document.getElementById("formError").innerText = "";
+}
+
+function rememberSize(id, size) {
+  selectSizes[id] = size;
+}
